@@ -71,8 +71,9 @@ export function App() {
         <p className="brand">Agent Bench</p>
         <h1>Watch an AI agent call tools, refuse unknowns, and score itself.</h1>
         <p className="lede">
-          Local-first workbench for MCP tool use, step traces, and golden-set evals. No cloud LLM
-          required for the demo planner.
+          Local-first workbench for MCP tool use, step traces, and golden-set evals. With Ollama
+          running it uses <strong>prompt → LLM → tool calls</strong>; otherwise it falls back to the
+          heuristic planner for CI.
         </p>
       </header>
 
@@ -121,7 +122,8 @@ export function App() {
           ) : (
             <>
               <p className="meta">
-                {run.durationMs} ms · tools: {run.toolsUsed.join(', ') || 'none'}
+                {run.durationMs} ms · planner: {run.planner} · tools:{' '}
+                {run.toolsUsed.join(', ') || 'none'}
               </p>
               <ol className="steps">
                 {run.steps.map((step) => (

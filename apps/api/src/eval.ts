@@ -15,7 +15,7 @@ export async function runGoldenEval(): Promise<EvalSummary> {
   const results = [];
 
   for (const task of tasks) {
-    const run = await runAgent({ prompt: task.prompt });
+    const run = await runAgent({ prompt: task.prompt, planner: 'heuristic' });
     results.push(gradeRun(task, run));
   }
 

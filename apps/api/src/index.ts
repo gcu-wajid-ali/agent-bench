@@ -1,7 +1,7 @@
 import cors from 'cors';
 import express from 'express';
 import { z } from 'zod';
-import { runAgent } from '@agent-bench/agent';
+import { getOllamaConfig, getPlannerSetting, isOllamaAvailable, runAgent } from '@agent-bench/agent';
 import { runGoldenEval } from './eval.js';
 import { store } from './store.js';
 
@@ -11,8 +11,15 @@ const port = Number(process.env.PORT ?? 8787);
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
 
-app.get('/health', (_req, res) => {
-  res.json({ ok: true, service: 'agent-bench-api' });
+app.get('/health', async (_req, res) => {
+  const ollama = getOllamaConfig();
+  const ollamaUp = await isOllamaAvailable(ollama);
+  res.json({
+    ok: true,
+    service: 'agent-bench-api',
+    plannerSetting: getPlannerSetting(),
+    ollama: { host: ollama.host, model: ollama.model, up: ollamaUp },
+  });
 });
 
 app.get('/runs', (_req, res) => {

@@ -13,7 +13,7 @@
   },
   "scripts": {
     "build": "tsup src/index.ts --format esm --dts --clean",
-    "test": "tsx --test src/planner.test.ts",
+    "test": "tsx --test src/planner.test.ts src/ollama.test.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

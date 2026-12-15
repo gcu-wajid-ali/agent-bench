@@ -2,18 +2,24 @@
 
 Local-first **AI agent workbench** for tool use, traces, and CI evals.
 
-**Stack:** TypeScript · React · Vite · Express · MCP (`@modelcontextprotocol/sdk`) · Zod · Node workspaces · GitHub Actions
+**Stack:** TypeScript · React · Vite · Express · MCP (`@modelcontextprotocol/sdk`) · Ollama · Zod · Node workspaces · GitHub Actions
 
-The agent plans MCP tool calls against a design-system catalog, records every step, refuses unknown APIs, and scores itself on a golden task set. Built as original portfolio work — **not affiliated with any employer**.
+Two planners:
+
+1. **LLM (default when Ollama is up):** `prompt → Ollama → tool calls → answer`
+2. **Heuristic (CI fallback):** keyword planner so golden evals stay deterministic offline
+
+Built as original portfolio work — **not affiliated with any employer**.
 
 ## Why this repo
 
 | Capability | What you can inspect |
 | --- | --- |
-| Tool-using agent | Deterministic planner → MCP tools → grounded answer |
-| Traces | Plan, tool args, result preview, timings |
+| LLM tool use | Ollama chooses MCP tools from the user prompt |
+| Heuristic fallback | Same tools without a model (CI / offline) |
+| Traces | Plan, LLM turns, tool args, result preview, timings |
 | Refusal | Invented components are rejected, not hallucinated |
-| Evals | 10 golden tasks graded in CI |
+| Evals | 10 golden tasks graded in CI (heuristic mode) |
 
 ## Packages
 
@@ -35,6 +41,21 @@ npm test
 npm run eval
 ```
 
+### LLM mode (prompt → LLM → tools)
+
+```bash
+# install + start Ollama, then:
+ollama pull llama3.2
+ollama serve
+
+# optional overrides
+export AGENT_PLANNER=llm          # auto | llm | heuristic
+export OLLAMA_HOST=http://127.0.0.1:11434
+export OLLAMA_MODEL=llama3.2
+```
+
+With Ollama running, `AGENT_PLANNER=auto` (default) uses the LLM path. Without Ollama it falls back to the heuristic planner.
+
 ### API + UI
 
 ```bash
@@ -47,7 +68,7 @@ npm run dev:web
 
 Open [http://localhost:5173](http://localhost:5173).
 
-API: [http://localhost:8787/health](http://localhost:8787/health)
+API health (shows planner + Ollama status): [http://localhost:8787/health](http://localhost:8787/health)
 
 ## Example tasks
 
@@ -71,8 +92,14 @@ npm run dev:api
 ## Architecture
 
 ```text
-Web UI ──► API ──► Agent planner
+Web UI ──► API ──► Agent
                       │
+          ┌───────────┴───────────┐
+          ▼                       ▼
+     Ollama LLM              Heuristic planner
+   (tool_calls)              (keyword rules)
+          │                       │
+          └───────────┬───────────┘
                       ▼
                    MCP host ──► tools-mcp (or Folio DS)
                       │

@@ -14,6 +14,12 @@ export interface ToolCallResult {
   isError: boolean;
 }
 
+export interface McpToolDef {
+  name: string;
+  description: string;
+  inputSchema: Record<string, unknown>;
+}
+
 export class McpHost {
   private client: Client | null = null;
   private transport: StdioClientTransport | null = null;
@@ -37,9 +43,21 @@ export class McpHost {
   }
 
   async listTools(): Promise<string[]> {
+    const defs = await this.listToolDefs();
+    return defs.map((tool) => tool.name);
+  }
+
+  async listToolDefs(): Promise<McpToolDef[]> {
     const client = await this.requireClient();
     const result = await client.listTools();
-    return result.tools.map((tool) => tool.name);
+    return result.tools.map((tool) => ({
+      name: tool.name,
+      description: tool.description ?? tool.name,
+      inputSchema: (tool.inputSchema as Record<string, unknown>) ?? {
+        type: 'object',
+        properties: {},
+      },
+    }));
   }
 
   async callTool(name: string, args: Record<string, unknown> = {}): Promise<ToolCallResult> {

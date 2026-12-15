@@ -1,6 +1,6 @@
 export interface TraceStep {
   id: string;
-  kind: 'plan' | 'tool' | 'answer' | 'refuse' | 'error';
+  kind: 'plan' | 'llm' | 'tool' | 'answer' | 'refuse' | 'error';
   label: string;
   detail?: string;
   toolName?: string;
@@ -16,6 +16,7 @@ export interface AgentRun {
   id: string;
   prompt: string;
   status: 'ok' | 'refused' | 'error';
+  planner: 'heuristic' | 'llm';
   answer: string;
   steps: TraceStep[];
   toolsUsed: string[];

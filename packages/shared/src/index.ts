@@ -1,4 +1,6 @@
-export type TraceKind = 'plan' | 'tool' | 'answer' | 'refuse' | 'error';
+export type TraceKind = 'plan' | 'llm' | 'tool' | 'answer' | 'refuse' | 'error';
+
+export type PlannerMode = 'heuristic' | 'llm';
 
 export interface TraceStep {
   id: string;
@@ -18,6 +20,7 @@ export interface AgentRun {
   id: string;
   prompt: string;
   status: 'ok' | 'refused' | 'error';
+  planner: PlannerMode;
   answer: string;
   steps: TraceStep[];
   toolsUsed: string[];

@@ -7,6 +7,7 @@ const baseRun: AgentRun = {
   id: 'run_1',
   prompt: 'What props does the Button component accept?',
   status: 'ok',
+  planner: 'heuristic',
   answer: '{"name":"Button"}',
   toolsUsed: ['get_component_api'],
   createdAt: new Date().toISOString(),
