@@ -2,6 +2,8 @@
 
 Local-first **AI agent workbench** for tool use, traces, and CI evals.
 
+**Stack:** TypeScript · React · Vite · Express · MCP (`@modelcontextprotocol/sdk`) · Zod · Node workspaces · GitHub Actions
+
 The agent plans MCP tool calls against a design-system catalog, records every step, refuses unknown APIs, and scores itself on a golden task set. Built as original portfolio work — **not affiliated with any employer**.
 
 ## Why this repo
