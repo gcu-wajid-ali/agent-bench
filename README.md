@@ -89,6 +89,14 @@ npm run dev:web
 - UI: [http://localhost:5173](http://localhost:5173)
 - API health (planner + Ollama status): [http://localhost:8787/health](http://localhost:8787/health)
 
+### UI preview
+
+![Agent Bench — task input, example prompts, run agent and golden eval](./docs/images/agent-bench-ui.png)
+
+### Sample grounded answer
+
+![Agent Bench — Modal usage example returned from generate_usage](./docs/images/agent-bench-answer.png)
+
 ## Run Folio DS (sibling design-system project)
 
 ```bash
