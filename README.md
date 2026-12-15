@@ -56,9 +56,16 @@ npm run eval
 
 ### LLM mode (prompt → LLM → tools)
 
+Agent Bench needs the **Ollama server**, not Docker. (`docker compose up -d` in the [RAG-Chatbot](https://github.com/gcu-wajid-ali/RAG-Chatbot) repo starts **ChromaDB** only — it does not start Ollama.)
+
 ```bash
-ollama pull llama3.2
+# 1) Start the Ollama server first (leave this terminal open)
+#    If you see "could not find ollama app", the server is not running yet.
 ollama serve
+
+# 2) In another terminal — pull a tool-capable model, then run Agent Bench
+ollama pull llama3.2
+curl http://127.0.0.1:11434/api/tags   # should return JSON if Ollama is up
 
 export AGENT_PLANNER=llm          # auto | llm | heuristic
 export OLLAMA_HOST=http://127.0.0.1:11434
