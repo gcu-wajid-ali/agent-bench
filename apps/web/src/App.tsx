@@ -101,7 +101,7 @@ export function App() {
             </div>
             <div className="actions">
               <button type="submit" disabled={busy}>
-                {busy ? 'Running…' : 'Run agent'}
+                {busy ? 'Running (LLM can take 20–60s)…' : 'Run agent'}
               </button>
               <button type="button" className="secondary" onClick={onEval} disabled={busy}>
                 Run golden eval

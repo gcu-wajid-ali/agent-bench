@@ -5,8 +5,10 @@ export type { RunAgentOptions } from './runner.js';
 export { getPlannerSetting, resolvePlannerMode } from './mode.js';
 export type { PlannerSetting } from './mode.js';
 export {
+  extractToolCallsFromContent,
   getOllamaConfig,
   isOllamaAvailable,
   parseToolArguments,
+  resolveToolCalls,
   SYSTEM_PROMPT,
 } from './ollama.js';

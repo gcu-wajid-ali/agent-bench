@@ -6,6 +6,7 @@ import {
   chatWithTools,
   getOllamaConfig,
   parseToolArguments,
+  resolveToolCalls,
   toOllamaTools,
   type OllamaMessage,
 } from './ollama.js';
@@ -85,11 +86,16 @@ export async function runLlmToolLoop(options: {
       return { status: 'error', answer: message, steps, toolsUsed };
     }
 
-    const toolCalls = assistant.tool_calls ?? [];
+    const toolCalls = resolveToolCalls(assistant);
+    const parsedFromText =
+      !(assistant.tool_calls && assistant.tool_calls.length) && toolCalls.length > 0;
+
     steps.push(
       step('llm', `LLM turn ${turn + 1}`, llmStarted, {
         detail: toolCalls.length
-          ? `tool_calls=${toolCalls.map((call) => call.function.name).join(', ')}`
+          ? `${parsedFromText ? 'parsed text tool_calls' : 'tool_calls'}=${toolCalls
+              .map((call) => call.function.name)
+              .join(', ')}`
           : preview(assistant.content || '(no content)'),
       }),
     );

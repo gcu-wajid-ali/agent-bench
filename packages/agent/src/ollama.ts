@@ -84,6 +84,80 @@ export function parseToolArguments(
   return value;
 }
 
+function asToolCall(name: unknown, args: unknown): OllamaToolCall | null {
+  if (typeof name !== 'string' || !name.trim()) return null;
+  return {
+    type: 'function',
+    function: {
+      name: name.trim(),
+      arguments: parseToolArguments(args as Record<string, unknown> | string | undefined),
+    },
+  };
+}
+
+/**
+ * Some local models print a tool request as JSON text instead of Ollama tool_calls.
+ * Example: {"name":"get_component_api","parameters":{"name":"Button"}}
+ */
+export function extractToolCallsFromContent(content: string | undefined): OllamaToolCall[] {
+  if (!content?.trim()) return [];
+
+  const trimmed = content.trim();
+  const candidates: string[] = [trimmed];
+
+  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenced?.[1]) candidates.push(fenced[1].trim());
+
+  const embedded = trimmed.match(/\{[\s\S]*"name"\s*:\s*"[^"]+"[\s\S]*\}/);
+  if (embedded?.[0]) candidates.push(embedded[0]);
+
+  for (const candidate of candidates) {
+    try {
+      const parsed = JSON.parse(candidate) as unknown;
+      const items = Array.isArray(parsed) ? parsed : [parsed];
+      const calls: OllamaToolCall[] = [];
+
+      for (const item of items) {
+        if (!item || typeof item !== 'object') continue;
+        const record = item as Record<string, unknown>;
+
+        if (record.function && typeof record.function === 'object') {
+          const fn = record.function as Record<string, unknown>;
+          const call = asToolCall(fn.name, fn.arguments ?? fn.parameters);
+          if (call) calls.push(call);
+          continue;
+        }
+
+        const call = asToolCall(
+          record.name,
+          record.arguments ?? record.parameters ?? record.args,
+        );
+        if (call) calls.push(call);
+      }
+
+      if (calls.length) return calls;
+    } catch {
+      // try next candidate
+    }
+  }
+
+  return [];
+}
+
+export function resolveToolCalls(message: OllamaMessage): OllamaToolCall[] {
+  const native = message.tool_calls ?? [];
+  if (native.length) {
+    return native.map((call) => ({
+      ...call,
+      function: {
+        name: call.function.name,
+        arguments: parseToolArguments(call.function.arguments),
+      },
+    }));
+  }
+  return extractToolCallsFromContent(message.content);
+}
+
 export async function chatWithTools(options: {
   config?: OllamaConfig;
   messages: OllamaMessage[];
@@ -113,8 +187,8 @@ export async function chatWithTools(options: {
 export const SYSTEM_PROMPT = `You are Agent Bench, a local tool-using assistant for a design system.
 
 Rules:
-- Prefer calling tools instead of guessing APIs.
-- Use list_components, get_component_api, generate_usage, or search_tokens when helpful.
+- When you need data, call a tool with the native function-calling interface (tool_calls). Do not only print JSON.
+- Available tools: list_components, get_component_api, generate_usage, search_tokens, refuse.
 - If the user asks about a component that is not in the catalog, call refuse with a clear reason.
 - Never invent props, components, or token values.
-- After tool results arrive, give a short grounded answer.`;
+- After tool results arrive, reply with a short grounded answer in plain language (not another tool JSON).`;
