@@ -2,7 +2,7 @@
 
 Local-first **AI agent workbench** for tool use, traces, and CI evals.
 
-**Stack:** TypeScript · React · Vite · Express · MCP (`@modelcontextprotocol/sdk`) · Ollama · Zod · Node workspaces · GitHub Actions
+**Stack:** TypeScript · React · Vite · Express · Ollama (LLM tool calling) · MCP (`@modelcontextprotocol/sdk`) · Zod · Node workspaces · GitHub Actions
 
 Two planners:
 

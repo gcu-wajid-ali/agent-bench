@@ -2,7 +2,7 @@
   "name": "agent-bench",
   "private": true,
   "version": "0.1.0",
-  "description": "Local-first AI agent workbench — TypeScript, React, Vite, Express, Ollama, MCP, Zod, traces, golden evals, GitHub Actions",
+  "description": "Local-first AI agent workbench — prompt → Ollama → MCP tool calls · TypeScript, React, Vite, Express, Zod, traces, CI evals",
   "workspaces": [
     "packages/*",
     "apps/*"
