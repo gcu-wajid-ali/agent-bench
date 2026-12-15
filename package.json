@@ -1,0 +1,25 @@
+{
+  "name": "agent-bench",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local-first AI agent workbench — MCP tools, traces, and CI evals",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @agent-bench/shared && npm run build -w @agent-bench/tools-mcp && npm run build -w @agent-bench/mcp-host && npm run build -w @agent-bench/agent && npm run build -w @agent-bench/graders && npm run build -w @agent-bench/api && npm run build -w @agent-bench/web",
+    "test": "npm run test -w @agent-bench/agent && npm run test -w @agent-bench/graders",
+    "typecheck": "npm run typecheck -w @agent-bench/shared && npm run typecheck -w @agent-bench/tools-mcp && npm run typecheck -w @agent-bench/mcp-host && npm run typecheck -w @agent-bench/agent && npm run typecheck -w @agent-bench/graders && npm run typecheck -w @agent-bench/api",
+    "eval": "npm run build && node ./scripts/run-eval.mjs",
+    "dev:api": "npm run dev -w @agent-bench/api",
+    "dev:web": "npm run dev -w @agent-bench/web",
+    "dev:tools": "npm run start -w @agent-bench/tools-mcp",
+    "start": "npm run start -w @agent-bench/api"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "Wajid Ali"
+}

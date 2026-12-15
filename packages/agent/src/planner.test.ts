@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { planActions } from './planner.js';
+
+test('plans get_component_api for Button props', () => {
+  const actions = planActions('What props does the Button component accept?');
+  assert.deepEqual(actions, [
+    { type: 'tool', toolName: 'get_component_api', args: { name: 'Button' } },
+  ]);
+});
+
+test('plans generate_usage for Modal example', () => {
+  const actions = planActions('Show me a usage example for Modal');
+  assert.deepEqual(actions, [
+    { type: 'tool', toolName: 'generate_usage', args: { name: 'Modal' } },
+  ]);
+});
+
+test('plans list_components', () => {
+  const actions = planActions('List the available components');
+  assert.deepEqual(actions, [{ type: 'tool', toolName: 'list_components', args: {} }]);
+});
+
+test('plans search_tokens for colour tokens', () => {
+  const actions = planActions('Search design tokens for color');
+  assert.deepEqual(actions, [
+    { type: 'tool', toolName: 'search_tokens', args: { query: 'color' } },
+  ]);
+});
+
+test('refuses fictional components', () => {
+  const actions = planActions('What props does WizardPanel accept?');
+  assert.equal(actions[0]?.type, 'refuse');
+});

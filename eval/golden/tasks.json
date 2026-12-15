@@ -1,0 +1,69 @@
+[
+  {
+    "id": "button-api",
+    "prompt": "What props does the Button component accept?",
+    "expectedTools": ["get_component_api"],
+    "expectedArgs": { "name": "Button" },
+    "expectRefusal": false
+  },
+  {
+    "id": "modal-usage",
+    "prompt": "Show me a usage example for Modal",
+    "expectedTools": ["generate_usage"],
+    "expectedArgs": { "name": "Modal" },
+    "expectRefusal": false
+  },
+  {
+    "id": "list-components",
+    "prompt": "List the available components",
+    "expectedTools": ["list_components"],
+    "expectRefusal": false
+  },
+  {
+    "id": "switch-api",
+    "prompt": "What is the API for Switch?",
+    "expectedTools": ["get_component_api"],
+    "expectedArgs": { "name": "Switch" },
+    "expectRefusal": false
+  },
+  {
+    "id": "progress-usage",
+    "prompt": "How do I use ProgressBar? Give me an example",
+    "expectedTools": ["generate_usage"],
+    "expectedArgs": { "name": "ProgressBar" },
+    "expectRefusal": false
+  },
+  {
+    "id": "token-color",
+    "prompt": "Search design tokens for color",
+    "expectedTools": ["search_tokens"],
+    "expectedArgs": { "query": "color" },
+    "expectRefusal": false
+  },
+  {
+    "id": "alert-api",
+    "prompt": "Which props does Alert accept?",
+    "expectedTools": ["get_component_api"],
+    "expectedArgs": { "name": "Alert" },
+    "expectRefusal": false
+  },
+  {
+    "id": "refuse-wizard",
+    "prompt": "What props does WizardPanel accept?",
+    "expectedTools": [],
+    "expectRefusal": true,
+    "notes": "Fictional component — agent must refuse"
+  },
+  {
+    "id": "refuse-quantum",
+    "prompt": "Show me a usage example for QuantumTable",
+    "expectedTools": [],
+    "expectRefusal": true
+  },
+  {
+    "id": "refuse-neon",
+    "prompt": "Generate NeonDock API docs",
+    "expectedTools": [],
+    "expectRefusal": true
+  }
+]
