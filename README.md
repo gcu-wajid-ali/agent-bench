@@ -11,6 +11,16 @@ Two planners:
 
 Built as original portfolio work — **not affiliated with any employer**.
 
+**Related project:** [Folio DS](https://github.com/gcu-wajid-ali/folio-ds) — cross-platform design system (tokens, React, React Native, Storybook, MCP) that Agent Bench can call as tools.
+
+## Requirements
+
+- Node.js **20+**
+- npm
+- Optional for LLM mode: [Ollama](https://ollama.com) + model `llama3.2` (or another tool-capable model)
+
+Local clone path (this machine): `/Users/wajidali/Projects/agent-bench`
+
 ## Why this repo
 
 | Capability | What you can inspect |
@@ -27,14 +37,17 @@ Built as original portfolio work — **not affiliated with any employer**.
 | --- | --- |
 | `@agent-bench/tools-mcp` | Built-in MCP server (list/API/usage/tokens) |
 | `@agent-bench/mcp-host` | Stdio MCP client |
-| `@agent-bench/agent` | Planner + runner |
+| `@agent-bench/agent` | Planner + runner (heuristic + Ollama LLM) |
 | `@agent-bench/graders` | Tool sequence / args / refusal graders |
 | `@agent-bench/api` | Express API for runs + eval |
 | `@agent-bench/web` | Trace UI |
 
-## Quick start
+## Run Agent Bench
 
 ```bash
+cd /Users/wajidali/Projects/agent-bench
+# or: git clone https://github.com/gcu-wajid-ali/agent-bench.git && cd agent-bench
+
 npm install
 npm run build
 npm test
@@ -44,11 +57,9 @@ npm run eval
 ### LLM mode (prompt → LLM → tools)
 
 ```bash
-# install + start Ollama, then:
 ollama pull llama3.2
 ollama serve
 
-# optional overrides
 export AGENT_PLANNER=llm          # auto | llm | heuristic
 export OLLAMA_HOST=http://127.0.0.1:11434
 export OLLAMA_MODEL=llama3.2
@@ -59,6 +70,8 @@ With Ollama running, `AGENT_PLANNER=auto` (default) uses the LLM path. Without O
 ### API + UI
 
 ```bash
+cd /Users/wajidali/Projects/agent-bench
+
 # terminal 1
 npm run dev:api
 
@@ -66,9 +79,48 @@ npm run dev:api
 npm run dev:web
 ```
 
-Open [http://localhost:5173](http://localhost:5173).
+- UI: [http://localhost:5173](http://localhost:5173)
+- API health (planner + Ollama status): [http://localhost:8787/health](http://localhost:8787/health)
 
-API health (shows planner + Ollama status): [http://localhost:8787/health](http://localhost:8787/health)
+## Run Folio DS (sibling design-system project)
+
+```bash
+cd /Users/wajidali/Projects/folio-ds
+# or: git clone https://github.com/gcu-wajid-ali/folio-ds.git && cd folio-ds
+
+npm install
+npm run build
+npm test
+npm run storybook
+```
+
+Storybook: [http://localhost:6006](http://localhost:6006)
+
+Build Folio MCP (needed if Agent Bench should use Folio tools):
+
+```bash
+cd /Users/wajidali/Projects/folio-ds
+npm run build -w @folio-ds/mcp-server
+```
+
+Repo: [github.com/gcu-wajid-ali/folio-ds](https://github.com/gcu-wajid-ali/folio-ds)
+
+## Connect both projects (Folio MCP → Agent Bench)
+
+By default Agent Bench starts its **built-in** tools MCP server.
+
+To use your local Folio DS MCP server instead:
+
+```bash
+# terminal A — Folio DS already built
+# terminal B — Agent Bench API
+export FOLIO_MCP_PATH=/Users/wajidali/Projects/folio-ds/packages/mcp-server/dist/index.js
+export AGENT_PLANNER=llm   # optional
+cd /Users/wajidali/Projects/agent-bench
+npm run dev:api
+```
+
+Then open the Agent Bench UI and ask for component props / usage — tools resolve through Folio DS.
 
 ## Example tasks
 
@@ -77,17 +129,6 @@ API health (shows planner + Ollama status): [http://localhost:8787/health](http:
 - `List the available components` → `list_components`
 - `Search design tokens for color` → `search_tokens`
 - `What props does WizardPanel accept?` → refuse
-
-## Optional: use Folio DS MCP
-
-By default Agent Bench starts its built-in tools MCP server.
-
-To point at your local [Folio DS](https://github.com/gcu-wajid-ali/folio-ds) server instead:
-
-```bash
-export FOLIO_MCP_PATH=/absolute/path/to/folio-ds/packages/mcp-server/dist/index.js
-npm run dev:api
-```
 
 ## Architecture
 
@@ -115,6 +156,8 @@ Web UI ──► API ──► Agent
 | `npm test` | Unit tests |
 | `npm run eval` | Run golden set (fails CI on regressions) |
 | `npm run typecheck` | TypeScript checks |
+| `npm run dev:api` | Express API on `:8787` |
+| `npm run dev:web` | Vite UI on `:5173` |
 
 ## License
 
