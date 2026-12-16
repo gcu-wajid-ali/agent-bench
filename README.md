@@ -40,7 +40,7 @@ Local clone path (this machine): `/Users/wajidali/Projects/agent-bench`
 | `@agent-bench/agent` | Planner + runner (heuristic + Ollama LLM) |
 | `@agent-bench/graders` | Tool sequence / args / refusal graders |
 | `@agent-bench/api` | Express API for runs + eval |
-| `@agent-bench/web` | Trace UI |
+| `@agent-bench/web` | Trace UI (blueprint / flight-recorder lab aesthetic) |
 
 ## Run Agent Bench
 
@@ -90,6 +90,8 @@ npm run dev:web
 - API health (planner + Ollama status): [http://localhost:8787/health](http://localhost:8787/health)
 
 ### UI preview
+
+Slate blueprint paper, charcoal type, cyan accents, and mono traces — distinct from warm portfolio demos. Screenshots below may pre-date the latest skin; run `npm run dev:web` to see the current UI.
 
 ![Agent Bench — task input, example prompts, run agent and golden eval](./docs/images/agent-bench-ui.png)
 

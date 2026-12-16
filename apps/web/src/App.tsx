@@ -5,7 +5,7 @@ const EXAMPLES = [
   'What props does the Button component accept?',
   'Show me a usage example for Modal',
   'List the available components',
-  'Search design tokens for color',
+  'Search design tokens for colour',
   'What props does WizardPanel accept?',
 ];
 
@@ -68,17 +68,30 @@ export function App() {
   return (
     <div className="page">
       <header className="hero">
-        <p className="brand">Agent Bench</p>
-        <h1>Watch an AI agent call tools, refuse unknowns, and score itself.</h1>
+        <div className="brand-lockup">
+          <p className="brand">
+            <span className="brand-mark" aria-hidden />
+            Agent Bench
+          </p>
+          <span className="brand-meta">Flight recorder · local-first</span>
+        </div>
+        <h1>Agents that call tools, refuse unknowns, and score themselves.</h1>
         <p className="lede">
-          Local-first workbench for MCP tool use, step traces, and golden-set evals. With Ollama
-          running it uses <strong>prompt → LLM → tool calls</strong>; otherwise it falls back to the
-          heuristic planner for CI.
+          MCP tool use, step traces, and golden-set evals in one workbench.
         </p>
+        <div className="hero-actions">
+          <a className="hero-cta" href="#task">
+            Start a run
+          </a>
+          <p className="hero-note">
+            With Ollama: <strong>prompt → LLM → tool calls</strong>. Without it, the heuristic
+            planner keeps CI deterministic.
+          </p>
+        </div>
       </header>
 
       <main className="layout">
-        <section className="panel">
+        <section className="panel" id="task">
           <form onSubmit={onSubmit} className="prompt-form">
             <label htmlFor="prompt">Task</label>
             <textarea
