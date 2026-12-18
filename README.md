@@ -149,20 +149,29 @@ Then open the Agent Bench UI and ask for component props / usage — tools resol
 
 ## Architecture
 
-```text
-Web UI ──► API ──► Agent
-                      │
-          ┌───────────┴───────────┐
-          ▼                       ▼
-     Ollama LLM              Heuristic planner
-   (tool_calls)              (keyword rules)
-          │                       │
-          └───────────┬───────────┘
-                      ▼
-                   MCP host ──► tools-mcp (or Folio DS)
-                      │
-                      ▼
-                   Graders ◄── eval/golden/tasks.json
+Agent Bench and [Voice AI](https://github.com/gcu-wajid-ali/voice-ai) share the same tool loop (API → Ollama or heuristic → MCP → traces/evals). The UIs stay distinct: Agent Bench is a blueprint / flight-recorder lab; Voice AI is a dark signal voice surface.
+
+![Shared architecture — Agent Bench & Voice AI](./docs/images/shared-architecture.png)
+
+```mermaid
+flowchart TB
+  AB["Agent Bench UI<br/>text prompt · blueprint lab"]
+  VA["Voice AI UI<br/>STT mic · dark signal"]
+  API["Express API"]
+  LLM["Ollama LLM"]
+  HEUR["Heuristic fallback"]
+  MCP["MCP host"]
+  TOOLS["MCP tools<br/>built-in or Folio DS"]
+  EVAL["Traces · Graders · golden evals"]
+
+  AB --> API
+  VA --> API
+  API --> LLM
+  API --> HEUR
+  LLM --> MCP
+  HEUR --> MCP
+  MCP --> TOOLS
+  TOOLS --> EVAL
 ```
 
 ## Scripts
