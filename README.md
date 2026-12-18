@@ -91,7 +91,7 @@ npm run dev:web
 
 ### UI preview
 
-Slate blueprint paper, charcoal type, cyan accents, and mono traces — distinct from warm portfolio demos. Screenshots below may pre-date the latest skin; run `npm run dev:web` to see the current UI.
+Slate blueprint paper, charcoal type, cyan accents, and mono traces — distinct from warm portfolio demos.
 
 ![Agent Bench — task input, example prompts, run agent and golden eval](./docs/images/agent-bench-ui.png)
 
