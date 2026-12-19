@@ -4,6 +4,8 @@ import type { AgentRun, EvalSummary } from './types';
 const EXAMPLES = [
   'What props does the Button component accept?',
   'Show me a usage example for Modal',
+  'What props does Accordion accept?',
+  'Show me a usage example for EmptyState',
   'List the available components',
   'Search design tokens for colour',
   'What props does WizardPanel accept?',

@@ -48,6 +48,20 @@
     "expectRefusal": false
   },
   {
+    "id": "accordion-api",
+    "prompt": "What props does Accordion accept?",
+    "expectedTools": ["get_component_api"],
+    "expectedArgs": { "name": "Accordion" },
+    "expectRefusal": false
+  },
+  {
+    "id": "emptystate-usage",
+    "prompt": "Show me a usage example for EmptyState",
+    "expectedTools": ["generate_usage"],
+    "expectedArgs": { "name": "EmptyState" },
+    "expectRefusal": false
+  },
+  {
     "id": "refuse-wizard",
     "prompt": "What props does WizardPanel accept?",
     "expectedTools": [],

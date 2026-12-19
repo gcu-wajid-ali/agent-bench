@@ -143,6 +143,8 @@ Then open the Agent Bench UI and ask for component props / usage — tools resol
 
 - `What props does the Button component accept?` → `get_component_api`
 - `Show me a usage example for Modal` → `generate_usage`
+- `What props does Accordion accept?` → `get_component_api`
+- `Show me a usage example for EmptyState` → `generate_usage`
 - `List the available components` → `list_components`
 - `Search design tokens for color` → `search_tokens`
 - `What props does WizardPanel accept?` → refuse

@@ -32,3 +32,17 @@ test('refuses fictional components', () => {
   const actions = planActions('What props does WizardPanel accept?');
   assert.equal(actions[0]?.type, 'refuse');
 });
+
+test('plans get_component_api for Accordion props', () => {
+  const actions = planActions('What props does Accordion accept?');
+  assert.deepEqual(actions, [
+    { type: 'tool', toolName: 'get_component_api', args: { name: 'Accordion' } },
+  ]);
+});
+
+test('plans generate_usage for EmptyState example', () => {
+  const actions = planActions('Show me a usage example for EmptyState');
+  assert.deepEqual(actions, [
+    { type: 'tool', toolName: 'generate_usage', args: { name: 'EmptyState' } },
+  ]);
+});
