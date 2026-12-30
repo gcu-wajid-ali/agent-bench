@@ -62,6 +62,34 @@
     "expectRefusal": false
   },
   {
+    "id": "breadcrumbs-api",
+    "prompt": "What props does Breadcrumbs accept?",
+    "expectedTools": ["get_component_api"],
+    "expectedArgs": { "name": "Breadcrumbs" },
+    "expectRefusal": false
+  },
+  {
+    "id": "pagination-usage",
+    "prompt": "Show me a usage example for Pagination",
+    "expectedTools": ["generate_usage"],
+    "expectedArgs": { "name": "Pagination" },
+    "expectRefusal": false
+  },
+  {
+    "id": "segmentedcontrol-api",
+    "prompt": "What props does SegmentedControl accept?",
+    "expectedTools": ["get_component_api"],
+    "expectedArgs": { "name": "SegmentedControl" },
+    "expectRefusal": false
+  },
+  {
+    "id": "stepper-usage",
+    "prompt": "Show me a usage example for Stepper",
+    "expectedTools": ["generate_usage"],
+    "expectedArgs": { "name": "Stepper" },
+    "expectRefusal": false
+  },
+  {
     "id": "refuse-wizard",
     "prompt": "What props does WizardPanel accept?",
     "expectedTools": [],

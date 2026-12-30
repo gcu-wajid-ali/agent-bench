@@ -46,3 +46,22 @@ test('plans generate_usage for EmptyState example', () => {
     { type: 'tool', toolName: 'generate_usage', args: { name: 'EmptyState' } },
   ]);
 });
+
+const NAVIGATION_CASES = [
+  ['What props does Breadcrumbs accept?', 'get_component_api', 'Breadcrumbs'],
+  ['Show me a usage example for Pagination', 'generate_usage', 'Pagination'],
+  ['What props does SegmentedControl accept?', 'get_component_api', 'SegmentedControl'],
+  ['Show me a usage example for Stepper', 'generate_usage', 'Stepper'],
+] as const;
+
+for (const [prompt, toolName, name] of NAVIGATION_CASES) {
+  test(`plans ${toolName} for ${name}`, () => {
+    assert.deepEqual(planActions(prompt), [{ type: 'tool', toolName, args: { name } }]);
+  });
+}
+
+test('treats a colour question about Pagination as a component question', () => {
+  assert.deepEqual(planActions('Which colour tokens does Pagination use?'), [
+    { type: 'tool', toolName: 'get_component_api', args: { name: 'Pagination' } },
+  ]);
+});

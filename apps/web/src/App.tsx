@@ -6,6 +6,8 @@ const EXAMPLES = [
   'Show me a usage example for Modal',
   'What props does Accordion accept?',
   'Show me a usage example for EmptyState',
+  'What props does SegmentedControl accept?',
+  'Show me a usage example for Pagination',
   'List the available components',
   'Search design tokens for colour',
   'What props does WizardPanel accept?',
